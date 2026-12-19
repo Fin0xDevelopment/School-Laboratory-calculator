@@ -1,19 +1,34 @@
-﻿# Kalkulator laboratoryjny
+﻿# School Laboratory Calculator
 
-Konsolowa aplikacja w C# (.NET Framework 4.7.2) wykonana jako projekt na studiach. Umożliwia wielokrotne obliczanie wybranych wielkości matematycznych.
+A console application written in C# (.NET Framework 4.7.2) as a university project. It lets you repeatedly calculate selected mathematical quantities from an interactive menu.
 
-## Funkcje
+## Features
 
-- **Kalkulator laboratoryjny** - m.in. suma wyrazów ciągu, pierwiastki równania kwadratowego.
-- **Kalkulator indywidualny** - m.in. średnia harmoniczna, NWD i inne obliczenia (menu A-H).
-- Sterowanie klawiszami w menu konsolowym, wyjście klawiszem X.
+**Laboratory calculator**
+- Sum of the terms of a numeric sequence
+- Roots of a quadratic equation
 
-## Uruchomienie
+**Individual calculator** (menu A-H)
+- Harmonic mean
+- Weighted average (feed price)
+- Greatest common divisor (GCD)
+- Prime numbers
+- Square root
+- Powers of a number
+- Number system conversion
+- Text encryption (Caesar cipher and XOR)
 
-1. Otwórz `Projekt1.slnx` w Visual Studio.
-2. Zbuduj i uruchom projekt (F5).
+The program is controlled with keyboard keys in the console menu. Press `X` to exit.
 
-## Technologie
+## Getting started
 
-C#, .NET Framework 4.7.2, aplikacja konsolowa.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Fin0xDevelopment/School-Laboratory-calculator.git
+   ```n2. Open `Projekt1.slnx` in Visual Studio.
+3. Build and run the project (F5).
+
+## Tech stack
+
+C#, .NET Framework 4.7.2, console application.
 

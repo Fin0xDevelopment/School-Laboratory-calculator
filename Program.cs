@@ -368,28 +368,28 @@ namespace Projekt1_nrAlbumu
                 switch (WybranaFunkcjonalnosc.Key)
                 {
                     case ConsoleKey.A: // obliczanie średniej harmonicznej 
-                        bkSredniaHarmoniczna();
+                        SredniaHarmoniczna();
                         break;
                     case ConsoleKey.B: // obliczenie ceny paszy
-                        bkCenaPaszy();
+                        CenaPaszy();
                         break;
                     case ConsoleKey.C: // nwd
-                        bkNWD();
+                        NWD();
                         break;
                     case ConsoleKey.D:
-                        bkLiczbyPierwsze();
+                        LiczbyPierwsze();
                         break;
                     case ConsoleKey.E:
-                        bkPierwiastekKwadratowy();
+                        PierwiastekKwadratowy();
                         break;
                     case ConsoleKey.F:
-                        bkPotęgiLiczby();
+                        PotęgiLiczby();
                         break;
                     case ConsoleKey.G:
-                        bkKonwersjaSystemow();
+                        KonwersjaSystemow();
                         break;
                     case ConsoleKey.H:
-                        bkSzyfrowanieTekstu();
+                        SzyfrowanieTekstu();
                         break;
                     // ... Pozostałe case'y
                     default:
@@ -420,7 +420,7 @@ namespace Projekt1_nrAlbumu
         #region Metody kalkulatora Indywidualnego
 
         // Średnia Harmoniczna
-        static void bkSredniaHarmoniczna()
+        static void SredniaHarmoniczna()
         {
 
             // Zmiana kolorow okna konsoli
@@ -439,9 +439,9 @@ namespace Projekt1_nrAlbumu
             ushort N = ushort.Parse(Console.ReadLine());
             
             // Deklaracje zmiennych
-            float bkMianownik = 0.0F; //dla obliczen mianownika
-            float bkSredniaHarmoniczna; //dla przechowania obliczen
-            float bka; //deklaracja zmiennej 'a' dla przechowania wartości wyrazu ciągu liczbowego
+            float Mianownik = 0.0F; //dla obliczen mianownika
+            float SredniaHarmoniczna; //dla przechowania obliczen
+            float a; //deklaracja zmiennej 'a' dla przechowania wartości wyrazu ciągu liczbowego
 
             // Wczytanie wyrazów ciągu liczbowego oraz obliczanie wartości mianownika średniej harmonicznej
             for (int i = 1; i <= N; i++)
@@ -450,23 +450,23 @@ namespace Projekt1_nrAlbumu
                 do
                 {
                     Console.WriteLine("\n\tPodaj n-ty wyraz ciągu liczbowego");
-                    bka = WczytajLiczbeRzeczywista();
+                    a = WczytajLiczbeRzeczywista();
 
                     // Sprawdzenie warunku wejscia
-                    if (bka < 0.0F)
+                    if (a < 0.0F)
                     {
                         // Sygnalizacja błędu
                         Console.WriteLine("\n\tERROR: Wyraz ciągu liczbowego 'a' nie może być równy zero");
                     }
 
                 }
-                while (bka <= 0.0F);
-                bkMianownik = bkMianownik + (1.0F / bka);
+                while (a <= 0.0F);
+                Mianownik = Mianownik + (1.0F / a);
             }
-            bkSredniaHarmoniczna = N / bkMianownik;
+            SredniaHarmoniczna = N / Mianownik;
 
             // Wypisanie wyniku
-            Console.WriteLine($"\n\tWynik: średnia harmoniczna = {bkSredniaHarmoniczna:F2}");
+            Console.WriteLine($"\n\tWynik: średnia harmoniczna = {SredniaHarmoniczna:F2}");
 
 
             // Chwilowe zatrzymanie okna konsoli (czyli programu)
@@ -498,7 +498,7 @@ namespace Projekt1_nrAlbumu
         }
 
         // Cena jednostki paszy
-        static void bkCenaPaszy()
+        static void CenaPaszy()
         {
 
             // Zmiana kolorow okna konsoli
@@ -514,11 +514,11 @@ namespace Projekt1_nrAlbumu
             ushort N = ushort.Parse(Console.ReadLine());
 
             // Zmienne
-            float bkLicznik = 0.0F; // wartość
-            float bkMianownik = 0.0F; // waga
-            float bkCenaSkladnika;
-            float bkMasaSkladnika;
-            float bkSredniaWazona;
+            float Licznik = 0.0F; // wartość
+            float Mianownik = 0.0F; // waga
+            float CenaSkladnika;
+            float MasaSkladnika;
+            float SredniaWazona;
 
             // Wczytanie ceny skladnikow
             for (int i = 1; i <= N; i++)
@@ -528,35 +528,35 @@ namespace Projekt1_nrAlbumu
                 do
                 {
                     Console.WriteLine($"\n\tPodaj cene {i}-ego składnika paszy: ");
-                    bkCenaSkladnika = WczytajLiczbeRzeczywista();
+                    CenaSkladnika = WczytajLiczbeRzeczywista();
 
-                    if (bkCenaSkladnika <= 0.0F)
+                    if (CenaSkladnika <= 0.0F)
                     {
                         Console.WriteLine("\n\tERROR: Cena musi być większa od zera!");
                     }
                 }
-                while (bkCenaSkladnika <= 0.0F);
+                while (CenaSkladnika <= 0.0F);
 
                 // podanie masa składnika
                 do
                 {
                     Console.WriteLine($"\n\tPodaj mase {i}-ego składnika paszy: ");
-                    bkMasaSkladnika = WczytajLiczbeRzeczywista();
+                    MasaSkladnika = WczytajLiczbeRzeczywista();
 
-                    if (bkMasaSkladnika <= 0.0F)
+                    if (MasaSkladnika <= 0.0F)
                     {
                         Console.WriteLine("\n\tERROR: Masa składnika musi być większa od zera!");
                     }
                 }
-                while (bkMasaSkladnika <= 0.0F);
+                while (MasaSkladnika <= 0.0F);
 
-                bkLicznik = bkLicznik + bkCenaSkladnika * bkMasaSkladnika;
-                bkMianownik = bkMianownik + bkMasaSkladnika;
+                Licznik = Licznik + CenaSkladnika * MasaSkladnika;
+                Mianownik = Mianownik + MasaSkladnika;
             }
 
-            bkSredniaWazona = bkLicznik / bkMianownik;
+            SredniaWazona = Licznik / Mianownik;
 
-            Console.WriteLine($"\n\tWynik: średnia ważona ceny 1 jednostki paszy = {bkSredniaWazona:F2}");
+            Console.WriteLine($"\n\tWynik: średnia ważona ceny 1 jednostki paszy = {SredniaWazona:F2}");
 
             // Chwilowe zatrzymanie okna konsoli (czyli programu)
             Console.WriteLine("\n\n\tdla zakończenia działania programu naciśnij dowolny klawisz: ");
@@ -576,7 +576,7 @@ namespace Projekt1_nrAlbumu
         }
 
         // Najwiekszy wspolny dzielnik
-        static void bkNWD()
+        static void NWD()
         {
 
             // Zmiana kolorow okna konsoli
@@ -665,7 +665,7 @@ namespace Projekt1_nrAlbumu
 
         }
 
-        static void bkLiczbyPierwsze()
+        static void LiczbyPierwsze()
         {
             // Zmiana kolorow okna konsoli
             Console.BackgroundColor = ConsoleColor.White;
@@ -755,7 +755,7 @@ namespace Projekt1_nrAlbumu
             Console.Clear();
         }
 
-        static void bkPierwiastekKwadratowy()
+        static void PierwiastekKwadratowy()
         {
             // Zmiana kolorow okna konsoli
             Console.BackgroundColor = ConsoleColor.White;
@@ -849,7 +849,7 @@ namespace Projekt1_nrAlbumu
             Console.Clear();
         }
 
-        static void bkPotęgiLiczby()
+        static void PotęgiLiczby()
         {
             // Zmiana kolorow okna konsoli
             Console.BackgroundColor = ConsoleColor.White;
@@ -934,7 +934,7 @@ namespace Projekt1_nrAlbumu
             Console.Clear();
         }
 
-        static void bkKonwersjaSystemow()
+        static void KonwersjaSystemow()
         {
             // Zmiana kolorow okna konsoli
             Console.BackgroundColor = ConsoleColor.White;
@@ -965,7 +965,7 @@ namespace Projekt1_nrAlbumu
 
             // 3. Wczytanie zapisu liczby
             Console.Write($"\n\tPodaj liczbę całkowitą w systemie o podstawie {p}: ");
-            var bkLiczbaWejsciowa = Console.ReadLine().Trim().ToUpper();
+            var LiczbaWejsciowa = Console.ReadLine().Trim().ToUpper();
 
             // 4. Menu wyboru algorytmu
             Console.WriteLine("\n\tWybierz algorytm konwersji do postaci dziesiętnej:");
@@ -974,33 +974,33 @@ namespace Projekt1_nrAlbumu
             Console.Write("\n\tTwój wybór (1 lub 2): ");
 
             ConsoleKeyInfo WyborAlgorytmu = Console.ReadKey();
-            var bkWartoscDziesietna = 0;
+            var WartoscDziesietna = 0;
 
             switch (WyborAlgorytmu.Key)
             {
                 case ConsoleKey.D1:
                     // Algorytm 1 - hornera
-                    for (int i = 0; i < bkLiczbaWejsciowa.Length; i++)
+                    for (int i = 0; i < LiczbaWejsciowa.Length; i++)
                     {
-                        var znak = bkLiczbaWejsciowa[i];
+                        var znak = LiczbaWejsciowa[i];
                         var wartoscZnaku = (znak >= '0' && znak <= '9') ? (znak - '0') : (znak - 'A' + 10);
-                        bkWartoscDziesietna = bkWartoscDziesietna * p + wartoscZnaku;
+                        WartoscDziesietna = WartoscDziesietna * p + wartoscZnaku;
                     }
                     break;
 
                 case ConsoleKey.D2:
                     // Algorytm 2 - suma wag poteg
-                    int dlugosc = bkLiczbaWejsciowa.Length;
+                    int dlugosc = LiczbaWejsciowa.Length;
                     for (int i = 0; i < dlugosc; i++)
                     {
-                        var bkZnak = bkLiczbaWejsciowa[i];
-                        var bkWartoscZnaku = (bkZnak >= '0' && bkZnak <= '9') ? (bkZnak - '0') : (bkZnak - 'A' + 10);
-                        var bkPotega = 1;
+                        var Znak = LiczbaWejsciowa[i];
+                        var WartoscZnaku = (Znak >= '0' && Znak <= '9') ? (Znak - '0') : (Znak - 'A' + 10);
+                        var Potega = 1;
                         for (int j = 0; j < (dlugosc - 1 - i); j++)
                         {
-                            bkPotega *= p;
+                            Potega *= p;
                         }
-                        bkWartoscDziesietna += bkWartoscZnaku * bkPotega;
+                        WartoscDziesietna += WartoscZnaku * Potega;
                     }
                     break;
 
@@ -1009,24 +1009,24 @@ namespace Projekt1_nrAlbumu
                     return;
             }
 
-            var bkwynik = "";
-            if (bkWartoscDziesietna == 0)
+            var wynik = "";
+            if (WartoscDziesietna == 0)
             {
-                bkwynik = "0";
+                wynik = "0";
             }
             else
             {
-                var temp = bkWartoscDziesietna;
+                var temp = WartoscDziesietna;
                 while (temp > 0)
                 {
-                    var bkReszta = temp % q;
-                    var bkZnakReszty = (bkReszta < 10) ? (char)('0' + bkReszta) : (char)('A' + (bkReszta - 10));
-                    bkwynik = bkZnakReszty + bkwynik;
+                    var Reszta = temp % q;
+                    var ZnakReszty = (Reszta < 10) ? (char)('0' + Reszta) : (char)('A' + (Reszta - 10));
+                    wynik = ZnakReszty + wynik;
                     temp /= q;
                 }
             }
 
-            Console.WriteLine($"\n\n\tLiczba {bkLiczbaWejsciowa}_({p}) w systemie o podstawie {q} wynosi: {bkwynik}_({q})");
+            Console.WriteLine($"\n\n\tLiczba {LiczbaWejsciowa}_({p}) w systemie o podstawie {q} wynosi: {wynik}_({q})");
 
             // Chwilowe zatrzymanie okna konsoli
             Console.WriteLine("\n\n\tdla zakończenia działania programu naciśnij dowolny klawisz: ");
@@ -1038,7 +1038,7 @@ namespace Projekt1_nrAlbumu
             Console.Clear();
         }
 
-        static void bkSzyfrowanieTekstu()
+        static void SzyfrowanieTekstu()
         {
             // Zmiana kolorow okna konsoli
             Console.BackgroundColor = ConsoleColor.White;
@@ -1048,7 +1048,7 @@ namespace Projekt1_nrAlbumu
             Console.WriteLine("\n\n\tWybrana funkcjonalnosc H: Szyfrowanie tekstu (alternatywnymi algorytmami)");
 
             Console.Write("\n\tPodaj tekst do zaszyfrowania: ");
-            var bkJawnyTekst = Console.ReadLine();
+            var JawnyTekst = Console.ReadLine();
 
             // Zmienne
             int p;
@@ -1060,36 +1060,36 @@ namespace Projekt1_nrAlbumu
             Console.Write("\n\tTwój wybór (1 lub 2): ");
 
             ConsoleKeyInfo WyborAlgorytmu = Console.ReadKey();
-            var bkZaszyfrowanyTekst = "";
+            var ZaszyfrowanyTekst = "";
 
             switch (WyborAlgorytmu.Key)
             {
                 case ConsoleKey.D1:
                     // Algorytm 1: Szyfr Cezara (klucz=3)
-                    var bkKluczCezara = 3;
-                    foreach (var c in bkJawnyTekst)
+                    var KluczCezara = 3;
+                    foreach (var c in JawnyTekst)
                     {
                         if (char.IsLetter(c))
                         {
                             var d = char.IsUpper(c) ? 'A' : 'a';
-                            bkZaszyfrowanyTekst += (char)((((c + bkKluczCezara) - d) % 26) + d);
+                            ZaszyfrowanyTekst += (char)((((c + KluczCezara) - d) % 26) + d);
                         }
                         else
                         {
-                            bkZaszyfrowanyTekst += c;
+                            ZaszyfrowanyTekst += c;
                         }
                     }
-                    Console.WriteLine($"\n\n\tWynik szyfrowania (Szyfr Cezar, klucz={bkKluczCezara}): {bkZaszyfrowanyTekst}");
+                    Console.WriteLine($"\n\n\tWynik szyfrowania (Szyfr Cezar, klucz={KluczCezara}): {ZaszyfrowanyTekst}");
                     break;
 
                 case ConsoleKey.D2:
                     // Algorytm 2: Szyfr XOR (klucz = 0x5A)
-                    var bkKluczXor = 'K';
-                    foreach (var c in bkJawnyTekst)
+                    var KluczXor = 'K';
+                    foreach (var c in JawnyTekst)
                     {
-                        bkZaszyfrowanyTekst += (char)(c ^ bkKluczXor);
+                        ZaszyfrowanyTekst += (char)(c ^ KluczXor);
                     }
-                    Console.WriteLine($"\n\n\tWynik szyfrowania (XOR, klucz='{bkKluczXor}'): {bkZaszyfrowanyTekst}");
+                    Console.WriteLine($"\n\n\tWynik szyfrowania (XOR, klucz='{KluczXor}'): {ZaszyfrowanyTekst}");
                     break;
 
                 default:
